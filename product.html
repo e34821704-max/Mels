@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEL'S · Product Dashboard</title>
+  <!-- Fonts & Icons (same as main site) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-color: #0b0d0f;
+      color: #f0eae3;
+      font-family: 'Inter', sans-serif;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 600; }
+    .gold-text {
+      background: linear-gradient(135deg, #f5e6d3, #e6c8a0, #b88a5b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .container { max-width: 1400px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid rgba(196, 154, 108, 0.3);
+      padding-bottom: 1rem;
+    }
+    .logo { font-size: 1.8rem; }
+    .logo span { color: #c49a6c; }
+    .nav-links a {
+      color: #ccc;
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .nav-links a:hover { color: #e6c8a0; }
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.8fr;
+      gap: 2rem;
+    }
+    @media (max-width: 900px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+    }
+    .form-panel, .list-panel {
+      background: rgba(15, 18, 22, 0.95);
+      border: 1px solid rgba(196, 154, 108, 0.3);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    }
+    .form-panel h2, .list-panel h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(196,154,108,0.3);
+      padding-bottom: 0.8rem;
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      color: #c49a6c;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(196,154,108,0.4);
+      border-radius: 12px;
+      color: #f0eae3;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #c49a6c;
+      box-shadow: 0 0 10px rgba(196,154,108,0.2);
+    }
+    textarea { resize: vertical; min-height: 60px; }
+    .btn {
+      background: transparent;
+      border: 1.5px solid #c49a6c;
+      color: #f0eae3;
+      padding: 0.9rem 1.8rem;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary {
+      background: #c49a6c;
+      color: #06080a;
+    }
+    .btn-primary:hover {
+      background: #e6c8a0;
+      border-color: #e6c8a0;
+      box-shadow: 0 0 20px rgba(196,154,108,0.5);
+    }
+    .btn-outline:hover {
+      background: rgba(196,154,108,0.15);
+      box-shadow: 0 0 15px rgba(196,154,108,0.3);
+    }
+    .btn-danger {
+      border-color: #b34a4a;
+      color: #ff9e9e;
+      padding: 0.4rem 1rem;
+      font-size: 0.75rem;
+    }
+    .btn-danger:hover {
+      background: #b34a4a;
+      color: #fff;
+    }
+    .btn-edit {
+      border-color: #c49a6c;
+      color: #e6c8a0;
+      padding: 0.4rem 1rem;
+      font-size: 0.75rem;
+    }
+    .btn-edit:hover {
+      background: #c49a6c;
+      color: #06080a;
+    }
+    .product-list {
+      max-height: 70vh;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+    }
+    .product-item {
+      background: rgba(0,0,0,0.4);
+      border: 1px solid rgba(196,154,108,0.2);
+      border-radius: 16px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.2s;
+    }
+    .product-item:hover {
+      border-color: #c49a6c;
+      background: rgba(196,154,108,0.08);
+    }
+    .product-info h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.2rem;
+      color: #fff;
+    }
+    .product-meta {
+      font-size: 0.8rem;
+      color: #a8a099;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .product-meta span i { color: #c49a6c; margin-right: 4px; }
+    .badge {
+      background: rgba(196,154,108,0.15);
+      color: #e6c8a0;
+      padding: 0.15rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      border: 1px solid rgba(196,154,108,0.3);
+    }
+    .product-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-shrink: 0;
+      margin-left: 1rem;
+    }
+    .empty-state {
+      text-align: center;
+      color: #888;
+      padding: 2rem;
+      font-style: italic;
+    }
+    .category-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.2rem 0.7rem;
+      border-radius: 12px;
+      background: rgba(196,154,108,0.2);
+      color: #c49a6c;
+    }
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #1a1e24;
+      border: 1px solid #c49a6c;
+      color: #e6c8a0;
+      padding: 1rem 2rem;
+      border-radius: 40px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      opacity: 0;
+      transition: 0.3s;
+      pointer-events: none;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; }
+    /* scrollbar */
+    .product-list::-webkit-scrollbar { width: 6px; }
+    .product-list::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); border-radius: 10px; }
+    .product-list::-webkit-scrollbar-thumb { background: #c49a6c; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo"><span>MEL'S</span> DASHBOARD</div>
+      <div class="nav-links">
+        <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Menu</a>
+      </div>
+    </header>
+
+    <div class="dashboard-grid">
+      <!-- LEFT: FORM -->
+      <div class="form-panel">
+        <h2 class="gold-text" id="form-title">Add New Product</h2>
+        <form id="product-form">
+          <input type="hidden" id="edit-index" value="-1">
+          
+          <div class="form-group">
+            <label for="product-name">Product Name</label>
+            <input type="text" id="product-name" placeholder="e.g. Chapman" required>
+          </div>
+
+          <div class="form-group">
+            <label for="product-category">Category</label>
+            <select id="product-category" required>
+              <option value="mocktails">Classic Mocktails</option>
+              <option value="cocktails">Cocktails</option>
+              <option value="smoothies">Signature Smoothies</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="product-price">Price (₦)</label>
+            <input type="text" id="product-price" placeholder="e.g. 4,500" required>
+          </div>
+
+          <div class="form-group">
+            <label for="product-image">Image URL</label>
+            <input type="url" id="product-image" placeholder="https://...">
+          </div>
+
+          <div class="form-group">
+            <label for="product-ingredients">Ingredients</label>
+            <textarea id="product-ingredients" placeholder="Sprite, Grenadine, Orange juice..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="product-taste">Taste Description</label>
+            <textarea id="product-taste" placeholder="Sweet, fruity, refreshing." required></textarea>
+          </div>
+
+          <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+            <button type="submit" class="btn btn-primary" id="submit-btn"><i class="fas fa-plus-circle"></i> Add Product</button>
+            <button type="button" class="btn btn-outline" id="cancel-edit" style="display: none;"><i class="fas fa-times"></i> Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- RIGHT: LIST -->
+      <div class="list-panel">
+        <h2 class="gold-text"><i class="fas fa-list-ul"></i> Current Products</h2>
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+          <button class="btn btn-outline" style="padding: 0.4rem 1rem; font-size: 0.7rem;" onclick="filterCategory('all')">All</button>
+          <button class="btn btn-outline" style="padding: 0.4rem 1rem; font-size: 0.7rem;" onclick="filterCategory('mocktails')">Mocktails</button>
+          <button class="btn btn-outline" style="padding: 0.4rem 1rem; font-size: 0.7rem;" onclick="filterCategory('cocktails')">Cocktails</button>
+          <button class="btn btn-outline" style="padding: 0.4rem 1rem; font-size: 0.7rem;" onclick="filterCategory('smoothies')">Smoothies</button>
+        </div>
+        <div id="product-list-container" class="product-list">
+          <!-- dynamically populated -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">✅ Product saved!</div>
+
+  <script>
+    // ---- GLOBAL DATA ----
+    // Load products from localStorage, or initialize with the main menu sample
+    let products = JSON.parse(localStorage.getItem('mels_products'));
+
+    // If no products in storage, we seed from the default static data (the ones in index.html)
+    // To keep things clean, we'll copy the essential data from the original menu.
+    if (!products || products.length === 0) {
+      products = [
+        // --- MOCKTAILS ---
+        { id: 'm1', name: 'Chapman', category: 'mocktails', price: '₦3,500', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYIghu8ejTqdUw2QfLHJ2bcnkQXaegI_FdNzSWsAqDaQ&s=10', ingredients: 'Sprite, Grenadine, Fanta, Orange juice, Angostura Bitters', taste: 'Sweet, fruity, refreshing.' },
+        { id: 'm2', name: 'Virgin Mojito', category: 'mocktails', price: '₦4,500', image: 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?q=80&w=600&auto=format&fit=crop', ingredients: 'Mint leaf, Brown sugar, Lime juice, Soda', taste: 'Crisp, minty, light and refreshing.' },
+        { id: 'm3', name: 'Virgin Colada', category: 'mocktails', price: '₦4,500', image: 'https://www.maryswholelife.com/wp-content/uploads/2023/05/Pina_Colada_Mocktail_03.jpg', ingredients: 'Pineapple, Colada mix, Pineapple juice, Cream', taste: 'Creamy, tropical, smooth.' },
+        { id: 'm4', name: 'Fruit Punch', category: 'mocktails', price: '₦4,500', image: 'https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?q=80&w=600&auto=format&fit=crop', ingredients: 'Mango syrup, Peach syrup, Passion fruit syrup, Orange juice, Ice cream, Lemon juice', taste: 'Fruity, tangy, sweet.' },
+        { id: 'm5', name: 'Melly Berry', category: 'mocktails', price: '₦4,500', image: 'https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?q=80&w=600&auto=format&fit=crop', ingredients: 'Pineapple, Strawberry, Apple, Cream, Grenadine syrup', taste: 'Sweet, fruity, creamy.' },
+        { id: 'm6', name: 'Swimming Pool Summer', category: 'mocktails', price: '₦4,500', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl9zr2g6iEiVbo7HCHT_uEPdC5tPcd05Kjc4_CokioMw&s=10', ingredients: 'Lemonade, Pineapple juice, Colada mix, Blue Curacao', taste: 'Tropical, sweet, refreshing.' },
+        { id: 'm7', name: 'Chapman Slushie', category: 'mocktails', price: '₦4,000', image: 'https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?q=80&w=600&auto=format&fit=crop', ingredients: 'Lemon juice, Sprite, Fanta, Orange juice, Grenadine', taste: 'Sweet, tangy, icy.' },
+        { id: 'm8', name: 'Love Potion', category: 'mocktails', price: '₦4,500', image: 'https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?q=80&w=600&auto=format&fit=crop', ingredients: 'Strawberry syrup, Pineapple juice, Lemon juice, Sprite', taste: 'Sweet, fruity, romantic.' },
+        { id: 'm9', name: 'Sunset Fizz', category: 'mocktails', price: '₦4,500', image: 'https://images.unsplash.com/photo-1546171753-97d7676e4602?q=80&w=600&auto=format&fit=crop', ingredients: 'Orange juice, Pineapple juice, Passion fruit, Fanta, Grenadine', taste: 'Citrusy, tropical, refreshing.' },
+        { id: 'm10', name: 'Tropical Blaze', category: 'mocktails', price: '₦4,500', image: 'https://images.unsplash.com/photo-1536511132770-e5058c7e8c46?q=80&w=600&auto=format&fit=crop', ingredients: 'Pineapple juice, Mango syrup, Lemon juice, Soda', taste: 'Tropical, fruity, zingy.' },
+        // --- COCKTAILS ---
+        { id: 'c1', name: 'Long Island Tea', category: 'cocktails', price: '₦6,000', image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=600&auto=format&fit=crop', ingredients: 'Five Spirit Top Up With Coke', taste: 'Strong, bold, smooth.' },
+        { id: 'c2', name: 'Adios Mother F*cker', category: 'cocktails', price: '₦6,000', image: 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?q=80&w=600&auto=format&fit=crop', ingredients: 'Five Spirit Top Up With Sprite', taste: 'Fruity, sweet, smooth.' },
+        { id: 'c3', name: 'Sex on the Beach', category: 'cocktails', price: '₦5,000', image: 'https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?q=80&w=600&auto=format&fit=crop', ingredients: 'Vodka, Peach Schnapps, Orange Juice, Cranberry Juice', taste: 'Fruity, sweet, smooth.' },
+        { id: 'c4', name: 'Pina Colada', category: 'cocktails', price: '₦5,000', image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=600&auto=format&fit=crop', ingredients: 'Rum + pineapple juice, cream + coconut liquor', taste: 'Tropical, sweet, smooth.' },
+        { id: 'c5', name: 'Mojito', category: 'cocktails', price: '₦5,000', image: 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?q=80&w=600&auto=format&fit=crop', ingredients: 'Mint leaf + Rum, brown sugar + lime, top up with soda', taste: 'Fresh, zesty, crisp.' },
+        { id: 'c6', name: 'Frozen Strawberry Daiquiris', category: 'cocktails', price: '₦5,000', image: 'https://images.unsplash.com/photo-1536935338788-846bb9981813?q=80&w=600&auto=format&fit=crop', ingredients: 'Fresh strawberries, Rum + lime, grenadine syrup', taste: 'Fruity, tangy, smooth.' },
+        { id: 'c7', name: 'Tequila Sunrise', category: 'cocktails', price: '₦5,000', image: 'https://images.unsplash.com/photo-1546171753-97d7676e4602?q=80&w=600&auto=format&fit=crop', ingredients: 'Tequila + grenadine, orange juice', taste: 'Sweet, citrus, smooth.' },
+        { id: 'c8', name: 'Devils Flirt', category: 'cocktails', price: '₦5,000', image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=600&auto=format&fit=crop', ingredients: 'Vodka, white rum, tequila, pineapple juice, orange juice, fresh lime juice, ice.', taste: 'Bold, fruity, vibrant, creamy, refreshing.' },
+        { id: 'c9', name: 'Midnight Kiss', category: 'cocktails', price: '₦5,000', image: 'https://images.unsplash.com/photo-1587223962930-cb7f31384c19?q=80&w=600&auto=format&fit=crop', ingredients: 'Vodka, Cranberry, Blue Curacao, lemon sprite', taste: 'Sharp, fruity, bold.' },
+        { id: 'c10', name: 'Forbidden Love', category: 'cocktails', price: '₦5,000', image: 'https://images.unsplash.com/photo-1560512823-829485b8bf24?q=80&w=600&auto=format&fit=crop', ingredients: 'Vodka, Strawberry, Cranberry, Lemon sprite', taste: 'Sweet, tangy, irresistible.' },
+        { id: 'c11', name: 'Liquor Sunrise', category: 'cocktails', price: '₦5,000', image: 'https://images.unsplash.com/photo-1546171753-97d7676e4602?q=80&w=600&auto=format&fit=crop', ingredients: 'Rum, Pineapple, Orange, Grenadine.', taste: 'Fruity, tropical, smooth.' },
+        { id: 'c12', name: 'Strawbsin', category: 'cocktails', price: '₦5,000', image: 'https://images.unsplash.com/photo-1536935338788-846bb9981813?q=80&w=600&auto=format&fit=crop', ingredients: 'Vodka, Strawberry, lemon + sprite', taste: 'Fruity, fresh, sweet.' },
+        { id: 'c13', name: 'Blue Temptation', category: 'cocktails', price: '₦5,000', image: 'https://images.unsplash.com/photo-1587223962930-cb7f31384c19?q=80&w=600&auto=format&fit=crop', ingredients: 'Vodka, Blue Curacao, Pineapple Juice.', taste: 'Sweet, fruity, bold.' },
+        { id: 'c14', name: 'Ginger Mels', category: 'cocktails', price: '₦5,000', image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=600&auto=format&fit=crop', ingredients: 'Rum + vodka + lime, Fresh ginger + top up with soda', taste: 'Warm, spicy, bold.' },
+        { id: 'c15', name: 'Red Temptation', category: 'cocktails', price: '₦5,000', image: 'https://images.unsplash.com/photo-1497534446932-c925b458314e?q=80&w=600&auto=format&fit=crop', ingredients: 'Tequila, Gin And Vodka', taste: 'Bold, fruity, vibrant.' },
+        { id: 'c16', name: 'Creamy Pussy', category: 'cocktails', price: '₦5,000', image: 'https://images.unsplash.com/photo-1536511132770-e5058c7e8c46?q=80&w=600&auto=format&fit=crop', ingredients: 'Rum, Coconut Cream, Pineapple + Vanilla', taste: 'Smooth, creamy and simply dreamy.' },
+        { id: 'c17', name: 'Cola Kiss', category: 'cocktails', price: '₦5,000', image: 'https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?q=80&w=600&auto=format&fit=crop', ingredients: 'vodka + pineapple + white rum', taste: 'Sweet, fizzy, bold.' },
+        // --- SMOOTHIES ---
+        { id: 's1', name: 'Ruby Glow', category: 'smoothies', price: '₦4,000', image: 'https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?q=80&w=600&auto=format&fit=crop', ingredients: 'Beetroot, Pineapple, Apple, Ginger', taste: 'A robust blend with a refreshing kick.' },
+        { id: 's2', name: 'Watermelon Kiss', category: 'smoothies', price: '₦4,000', image: 'https://images.unsplash.com/photo-1589733955941-5eeaf752f6dd?q=80&w=600&auto=format&fit=crop', ingredients: 'Watermelon, Cucumber, Pineapple, Ginger', taste: 'Very fresh, juicy and refreshing.' },
+        { id: 's3', name: 'Berry Red', category: 'smoothies', price: '₦4,000', image: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?q=80&w=600&auto=format&fit=crop', ingredients: 'Watermelon, Beetroot, Cream, Banana', taste: 'Creamy, fruity and smooth.' },
+        { id: 's4', name: 'Fresh Rush', category: 'smoothies', price: '₦4,000', image: 'https://images.unsplash.com/photo-1615478503562-ec2d8ad0e1e0?q=80&w=600&auto=format&fit=crop', ingredients: 'Cucumber, Watermelon, Ginger, Honey', taste: 'Mild, crisp and refreshing.' },
+        { id: 's5', name: 'Parfait', category: 'smoothies', price: '₦5,000', image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=600&auto=format&fit=crop', ingredients: 'Granular, Banana, Yogurt, Apple, Coconut & Nuts', taste: 'Layers of goodness in every bite.' },
+        { id: 's6', name: 'Purple Glow', category: 'smoothies', price: '₦4,000', image: 'https://images.unsplash.com/photo-1638176066666-ffb2f013c7dd?q=80&w=600&auto=format&fit=crop', ingredients: 'Beetroot, Banana, Pineapple, Cream', taste: 'Bold colour, creamy and naturally sweet.' },
+        { id: 's7', name: 'Tropical Cream', category: 'smoothies', price: '₦4,000', image: 'https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?q=80&w=600&auto=format&fit=crop', ingredients: 'Pineapple, Cream, Honey, Banana', taste: 'Smooth, creamy and naturally sweet.' },
+        { id: 's8', name: 'Green Goddess', category: 'smoothies', price: '₦4,000', image: 'https://images.unsplash.com/photo-1615478503562-ec2d8ad0e1e0?q=80&w=600&auto=format&fit=crop', ingredients: 'Cucumber, Pineapple, Ginger, Apple', taste: 'Crisp, fresh and slightly tangy.' },
+        { id: 's9', name: 'Golden Cream', category: 'smoothies', price: '₦4,000', image: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?q=80&w=600&auto=format&fit=crop', ingredients: 'Pineapple, Cream, Apple, Banana', taste: 'Thick, creamy and tropical.' },
+        { id: 's10', name: 'Paradise Blend', category: 'smoothies', price: '₦4,000', image: 'https://images.unsplash.com/photo-1589733955941-5eeaf752f6dd?q=80&w=600&auto=format&fit=crop', ingredients: 'Pineapple, Watermelon, Cream, Banana', taste: 'Creamy tropical fruit.' },
+        { id: 's11', name: 'Nutrients', category: 'smoothies', price: '₦6,500', image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=600&auto=format&fit=crop', ingredients: 'Dates, Honey, Coconut, Granular, Milk, Nuts', taste: 'Energy, strength and good health.' },
+        { id: 's12', name: 'Garden Fresh', category: 'smoothies', price: '₦4,000', image: 'https://images.unsplash.com/photo-1615478503562-ec2d8ad0e1e0?q=80&w=600&auto=format&fit=crop', ingredients: 'Cucumber, Honey, Plantain, Milk, Nuts', taste: 'Fresh, light and refreshing.' },
+        { id: 's13', name: 'Milkshake', category: 'smoothies', price: '₦5,000', image: 'https://images.unsplash.com/photo-1572490122747-3968b75bb8fc?q=80&w=600&auto=format&fit=crop', ingredients: 'Banana, Ice cream, Cream', taste: 'Creamy, smooth and delicious.' }
+      ];
+      // Save initial seed
+      localStorage.setItem('mels_products', JSON.stringify(products));
+    }
+
+    // ---- DOM ELEMENTS ----
+    const form = document.getElementById('product-form');
+    const editIndexInput = document.getElementById('edit-index');
+    const nameInput = document.getElementById('product-name');
+    const categorySelect = document.getElementById('product-category');
+    const priceInput = document.getElementById('product-price');
+    const imageInput = document.getElementById('product-image');
+    const ingredientsInput = document.getElementById('product-ingredients');
+    const tasteInput = document.getElementById('product-taste');
+    const submitBtn = document.getElementById('submit-btn');
+    const cancelEditBtn = document.getElementById('cancel-edit');
+    const formTitle = document.getElementById('form-title');
+    const listContainer = document.getElementById('product-list-container');
+    const toast = document.getElementById('toast');
+
+    let currentFilter = 'all';
+
+    // ---- UTILS ----
+    function showToast(msg = '✅ Product saved!') {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // Persist to localStorage
+    function persist() {
+      localStorage.setItem('mels_products', JSON.stringify(products));
+    }
+
+    // Generate a simple unique ID
+    function generateId() {
+      return 'p' + Date.now() + Math.floor(Math.random() * 1000);
+    }
+
+    // ---- RENDER PRODUCT LIST ----
+    function renderProducts() {
+      let filtered = products;
+      if (currentFilter !== 'all') {
+        filtered = products.filter(p => p.category === currentFilter);
+      }
+
+      if (filtered.length === 0) {
+        listContainer.innerHTML = `<div class="empty-state"><i class="fas fa-box-open" style="font-size:2rem; margin-bottom:1rem; display:block;"></i> No products in this category.</div>`;
+        return;
+      }
+
+      listContainer.innerHTML = filtered.map((product, index) => {
+        const globalIndex = products.findIndex(p => p.id === product.id);
+        const catLabel = product.category === 'mocktails' ? 'Mocktail' : product.category === 'cocktails' ? 'Cocktail' : 'Smoothie';
+        const catClass = product.category;
+        return `
+          <div class="product-item" data-id="${product.id}">
+            <div class="product-info">
+              <h4>${product.name} <span class="category-tag" style="background:${catClass === 'mocktails' ? 'rgba(196,154,108,0.2)' : catClass === 'cocktails' ? 'rgba(180,80,80,0.2)' : 'rgba(80,180,120,0.2)'}; color:${catClass === 'mocktails' ? '#c49a6c' : catClass === 'cocktails' ? '#e08888' : '#88e0a8'}">${catLabel}</span></h4>
+              <div class="product-meta">
+                <span><i class="fas fa-tag"></i>${product.price}</span>
+                <span><i class="fas fa-wine-glass"></i>${product.ingredients.substring(0, 30)}${product.ingredients.length > 30 ? '…' : ''}</span>
+              </div>
+            </div>
+            <div class="product-actions">
+              <button class="btn btn-edit" onclick="editProduct('${product.id}')"><i class="fas fa-pen"></i> Edit</button>
+              <button class="btn btn-danger" onclick="deleteProduct('${product.id}')"><i class="fas fa-trash"></i> Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ---- FILTER ----
+    window.filterCategory = function(cat) {
+      currentFilter = cat;
+      renderProducts();
+    };
+
+    // ---- EDIT PRODUCT ----
+    window.editProduct = function(id) {
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+
+      // Populate form
+      nameInput.value = product.name;
+      categorySelect.value = product
